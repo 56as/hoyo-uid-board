@@ -1,0 +1,79 @@
+{
+  "_guide": "绝区零 3.4 版本知识库（调频卡池 + 代理人 + 我的 UID 待办 + 示例账号）",
+  "versionMeta": {
+    "currentVersion": "3.4「长日终尽」",
+    "updatedAt": "2026-12-26",
+    "maxCharLevel": 60,
+    "maxRelicLevel": 15,
+    "relicCount": 6,
+    "currentBanners": [
+      { "name": "知更鸟", "meta": "以太 · 防护｜3.4 特别访客", "role": "防护辅助", "priority": "必领（活动可拿）", "score": 98, "pullAdvice": "3.4 活动有免费领取条件，先看活动再决定是否补影画。" },
+      { "name": "挽昼", "meta": "燎源 · 锋御｜至 1/12", "role": "限定 S 主力", "priority": "最推荐抽", "score": 90, "pullAdvice": "3.4 核心限定 S 代理人，池子 1 月 12 日结束。" },
+      { "name": "3.5 前瞻留抽", "meta": "12/30 前瞻直播", "role": "下版本预告", "priority": "建议观望", "score": 76, "pullAdvice": "12 月 30 日看 3.5 前瞻再决定要不要把菲林砸完。" }
+    ],
+    "eraBenchmarks": [
+      { "maxVersion": 1.7, "label": "1.x 新艾利都前期", "gapLevel": "版本跨度大", "summary": "耀嘉音等强力支援依然好用，主 C 优先补 3.x 新体系核心。" },
+      { "maxVersion": 2.7, "label": "2.x 中期版本", "gapLevel": "中等跨度", "summary": "补强核心支援与新主 C，驱动盘主词条刷齐即可稳打式舆。" },
+      { "maxVersion": 9.9, "label": "3.x 现役版本", "gapLevel": "紧跟版本", "summary": "专注驱动盘副词条、核心技 F 与式舆/危局强袭满分。" }
+    ]
+  },
+  "characters": {
+    "characters": [
+      { "id": "1311", "name": "耀嘉音", "rarity": 5, "releaseVersion": 1.5, "role": "辅助", "archetype": "通用支援", "retentionTier": "S", "statusTag": "主力支援", "buildTargets": { "minSkillLevel": 11 } },
+      { "id": "1191", "name": "艾莲", "rarity": 5, "releaseVersion": 1.0, "role": "主C", "archetype": "冰系强攻", "retentionTier": "B", "statusTag": "过渡二队", "buildTargets": { "minSkillLevel": 11 } },
+      { "id": "1261", "name": "简", "rarity": 5, "releaseVersion": 1.1, "role": "主C", "archetype": "物理异常", "retentionTier": "B", "statusTag": "异常二队", "buildTargets": { "minSkillLevel": 11 } },
+      { "id": "1241", "name": "朱鸢", "rarity": 5, "releaseVersion": 1.0, "role": "主C", "archetype": "以太强攻", "retentionTier": "B", "statusTag": "过渡二队", "buildTargets": { "minSkillLevel": 11 } },
+      { "id": "1171", "name": "柏妮思", "rarity": 5, "releaseVersion": 1.2, "role": "副C", "archetype": "火系后台异常", "retentionTier": "A", "statusTag": "继续用", "buildTargets": { "minSkillLevel": 10 } },
+      { "id": "1011", "name": "安比", "rarity": 4, "releaseVersion": 1.0, "role": "辅助", "archetype": "电系击破", "retentionTier": "C", "statusTag": "前期过渡", "buildTargets": { "minSkillLevel": 9 } }
+    ]
+  },
+  "adviceRules": {
+    "goalStrategies": {
+      "rewards": { "label": "拿大部分菲林", "pullRule": "打完式舆防卫战前 6 层 + 危局拿星" },
+      "endgame": { "label": "式舆/危局满分", "pullRule": "优先顶级支援 + 新限定 S 主 C" },
+      "story": { "label": "剧情休闲", "pullRule": "抽 XP 代理人，练满一队推主线" }
+    },
+    "budgetStrategies": {
+      "f2p": { "label": "零氪", "pullTip": "攒够 160 抽稳拿限定，少碰音擎池" },
+      "monthly": { "label": "月卡党", "pullTip": "优先限定支援与核心主 C 本体" },
+      "dolphin": { "label": "中氪", "pullTip": "核心主 C 0+1 体验最顺" }
+    },
+    "archetypeTransitions": [],
+    "thirtyDayPlan": [
+      { "phase": "每日必做", "subtitle": "电量 & 刮刮卡", "tasks": ["录像店营业 + 报刊亭刮卡 + 喝咖啡", "电量优先刷主力核心技与音擎升级材料", "限时活动菲林先拿完"] },
+      { "phase": "每周待办", "subtitle": "零号空洞 & 周本", "tasks": ["清零号空洞悬赏拿每周菲林", "打 3 次恶名狩猎拿核心技材料", "清式舆防卫战 & 危局强袭战"] },
+      { "phase": "版本规划", "subtitle": "3.4 调频", "tasks": ["先完成 3.4 活动领「知更鸟」", "12/30 看 3.5 前瞻再决定要不要补「挽昼」", "主力 6 件驱动盘全部拉到 +15"] }
+    ]
+  },
+  "demoProfile": {
+    "label": "绝区零示例号（耀嘉音 + 艾莲 + 柏妮思 + 简）",
+    "game": "zzz",
+    "player": { "uid": "1300888888", "nickname": "六分街绳匠", "level": 56, "world_level": "-", "space_info": { "avatar_count": 26 } },
+    "characters": [
+      {
+        "id": "1311", "name": "耀嘉音", "rarity": 5, "level": 60, "rank": 0,
+        "icon": "https://enka.network/ui/zzz/IconRoleCircle36.png",
+        "light_cone": { "name": "专属音擎", "level": 60, "rank": 1 },
+        "skills": [{ "level": 11 }, { "level": 11 }, { "level": 11 }],
+        "relics": [{ "level": 15 }, { "level": 15 }, { "level": 15 }, { "level": 15 }, { "level": 15 }, { "level": 15 }],
+        "attributes": [], "additions": []
+      },
+      {
+        "id": "1191", "name": "艾莲", "rarity": 5, "level": 60, "rank": 0,
+        "icon": "https://enka.network/ui/zzz/IconRoleCircle21.png",
+        "light_cone": { "name": "深海访客", "level": 60, "rank": 1 },
+        "skills": [{ "level": 11 }, { "level": 10 }, { "level": 11 }],
+        "relics": [{ "level": 15 }, { "level": 15 }, { "level": 15 }, { "level": 15 }, { "level": 12 }, { "level": 15 }],
+        "attributes": [], "additions": []
+      },
+      {
+        "id": "1171", "name": "柏妮思", "rarity": 5, "level": 60, "rank": 0,
+        "icon": "https://enka.network/ui/zzz/IconRoleCircle32.png",
+        "light_cone": { "name": "灼心摇壶", "level": 50, "rank": 1 },
+        "skills": [{ "level": 9 }, { "level": 11 }, { "level": 10 }],
+        "relics": [{ "level": 15 }, { "level": 15 }, { "level": 15 }, { "level": 12 }, { "level": 12 }, { "level": 15 }],
+        "attributes": [], "additions": []
+      }
+    ]
+  }
+}

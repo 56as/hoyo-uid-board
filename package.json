@@ -1,0 +1,14 @@
+{
+  "name": "hoyo-uid-board",
+  "version": "1.0.0",
+  "description": "米家三坑（崩坏：星穹铁道 / 原神 / 绝区零）UID 待办与角色厨力星图看板",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

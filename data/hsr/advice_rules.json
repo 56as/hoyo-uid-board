@@ -1,0 +1,62 @@
+{
+  "_guide": "30 天极简任务清单（游戏玩家短词版）。",
+  "goalStrategies": {
+    "story": { "label": "剧情佛系", "summary": "轻松推图", "pullRule": "抽喜欢的，留 2 个盾/奶" },
+    "rewards": { "label": "拿大部分星琼", "summary": "省心拿九成奖励", "pullRule": "领耀嘉音 + 1 新拐 + 1 新 C" },
+    "endgame": { "label": "满星三深渊", "summary": "组两支新数值队", "pullRule": "抽新不抽旧，别补 2.x 零魂老 C" }
+  },
+  "budgetStrategies": {
+    "f2p": { "label": "零氪", "pullTip": "攒够 160 抽再下池" },
+    "monthly": { "label": "月卡党", "pullTip": "优先 1 新 C + 2 强力拐" },
+    "dolphin": { "label": "中氪", "pullTip": "新拐关键魂 > 新 C 0+1" }
+  },
+  "archetypeTransitions": [
+    {
+      "triggerArchetype": "虚无直伤",
+      "title": "黄泉队",
+      "lowInvest": "0+1 当过渡队推图打低层，别再补老虚无，抽数留给新队。",
+      "highInvest": "2+1 以上继续当二队，换上最强拉条同谐。"
+    },
+    {
+      "triggerArchetype": "超击破",
+      "title": "击破队",
+      "lowInvest": "0 魂当过渡二队，抽数转新体系。",
+      "highInvest": "2 魂以上打弱点关，不用重刷。"
+    },
+    {
+      "triggerArchetype": "DOT持续伤害",
+      "title": "DOT 队",
+      "lowInvest": "先放着，别再刷旧遗器。",
+      "highInvest": "留着打特定环境，抽新辅助。"
+    }
+  ],
+  "thirtyDayPlan": [
+    {
+      "phase": "Day 1–3",
+      "subtitle": "领福利",
+      "tasks": [
+        "领登录白送的「耀嘉音」",
+        "清快过期的限时活动星琼",
+        "老队推主线，开新周本与新命途"
+      ]
+    },
+    {
+      "phase": "Day 4–14",
+      "subtitle": "攒抽数",
+      "tasks": [
+        "刷差分宇宙 & 常驻大活动攒星琼",
+        "体力先拉满常用辅助行迹与光锥",
+        "1/13 前定夺上半「知更鸟·晴歌」"
+      ]
+    },
+    {
+      "phase": "Day 15–30",
+      "subtitle": "起新队",
+      "tasks": [
+        "新核心刷对主词条遗器即上岗",
+        "新队一队 + 老队二队打深渊前几层",
+        "挂进展柜再刷一次看板"
+      ]
+    }
+  ]
+}

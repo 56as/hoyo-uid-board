@@ -1,0 +1,95 @@
+{
+  "_guide": "原神 7.3 版本知识库（卡池 + 角色 + 我的 UID 待办 + 示例账号）",
+  "versionMeta": {
+    "currentVersion": "7.3「她所眷爱的世界」",
+    "updatedAt": "2026-12-26",
+    "maxCharLevel": 90,
+    "maxRelicLevel": 20,
+    "relicCount": 5,
+    "currentBanners": [
+      { "name": "安娜丝塔夏", "meta": "冰 · 上半至 1/5", "role": "新冰核心", "priority": "推荐抽", "score": 90, "pullAdvice": "7.3 上半新冰系 5 星，1 月 5 日结束。" },
+      { "name": "达妮卡", "meta": "雷 · 上半至 1/5", "role": "雷系 5 星", "priority": "按需抽", "score": 78, "pullAdvice": "缺雷系体系核心时考虑。" },
+      { "name": "法尔伽", "meta": "风 · 下半 1/5 起", "role": "风系人气复刻", "priority": "高优先级", "score": 88, "pullAdvice": "下半复刻，喜欢或缺风核留原石。" },
+      { "name": "尼可", "meta": "火 · 下半 1/5 起", "role": "火系复刻", "priority": "推荐抽", "score": 84, "pullAdvice": "火系强力位，下半 1 月 5 日上线。" }
+    ],
+    "eraBenchmarks": [
+      { "maxVersion": 4.8, "label": "枫丹及之前", "gapLevel": "版本跨度大", "summary": "老辅助（芙宁娜/万叶/钟离）依然稳，主 C 优先补新版本核心。" },
+      { "maxVersion": 6.8, "label": "纳塔–6.x 阶段", "gapLevel": "中等跨度", "summary": "底子很稳，按深渊与剧诗缺口补新辅助/主 C 即可。" },
+      { "maxVersion": 9.9, "label": "7.x 现役版本", "gapLevel": "紧跟版本", "summary": "专注圣遗物词条、天赋 9/10 和深渊 12 层配队。" }
+    ]
+  },
+  "characters": {
+    "characters": [
+      { "id": "10000089", "name": "芙宁娜", "rarity": 5, "releaseVersion": 4.2, "role": "辅助", "archetype": "通用增伤", "retentionTier": "S", "statusTag": "主力辅助", "buildTargets": { "hp": 36000, "er": 1.60, "minSkillLevel": 8 } },
+      { "id": "10000087", "name": "那维莱特", "rarity": 5, "releaseVersion": 4.1, "role": "主C", "archetype": "水系直伤", "retentionTier": "A", "statusTag": "继续用", "buildTargets": { "hp": 35000, "critRate": 0.55, "critDmg": 2.00, "minSkillLevel": 9 } },
+      { "id": "10000096", "name": "阿蕾奇诺", "rarity": 5, "releaseVersion": 4.6, "role": "主C", "archetype": "火系直伤", "retentionTier": "A", "statusTag": "继续用", "buildTargets": { "atk": 2000, "critRate": 0.75, "critDmg": 1.80, "minSkillLevel": 9 } },
+      { "id": "10000106", "name": "玛薇卡", "rarity": 5, "releaseVersion": 5.3, "role": "主C", "archetype": "火系爆发", "retentionTier": "S", "statusTag": "顶级主力", "buildTargets": { "atk": 2000, "critRate": 0.60, "critDmg": 1.90, "minSkillLevel": 9 } },
+      { "id": "10000103", "name": "希诺宁", "rarity": 5, "releaseVersion": 5.1, "role": "辅助", "archetype": "通用减抗奶", "retentionTier": "S", "statusTag": "主力辅助", "buildTargets": { "def": 3000, "er": 1.60, "minSkillLevel": 8 } },
+      { "id": "10000052", "name": "雷电将军", "rarity": 5, "releaseVersion": 2.1, "role": "主C", "archetype": "雷国 / 充能", "retentionTier": "B", "statusTag": "二队过渡", "buildTargets": { "er": 2.20, "critRate": 0.65, "critDmg": 1.40, "minSkillLevel": 8 } },
+      { "id": "10000073", "name": "纳西妲", "rarity": 5, "releaseVersion": 3.2, "role": "辅助", "archetype": "草系核心", "retentionTier": "A", "statusTag": "草队必留", "buildTargets": { "em": 750, "minSkillLevel": 8 } },
+      { "id": "10000047", "name": "枫原万叶", "rarity": 5, "releaseVersion": 1.6, "role": "辅助", "archetype": "聚怪增伤", "retentionTier": "A", "statusTag": "常青拐", "buildTargets": { "em": 800, "er": 1.50, "minSkillLevel": 8 } },
+      { "id": "10000030", "name": "钟离", "rarity": 5, "releaseVersion": 1.1, "role": "生存", "archetype": "通用护盾", "retentionTier": "A", "statusTag": "安逸盾辅", "buildTargets": { "hp": 45000, "minSkillLevel": 8 } }
+    ]
+  },
+  "adviceRules": {
+    "goalStrategies": {
+      "rewards": { "label": "拿大部分原石", "pullRule": "清深渊前 11 层 + 幻想真境剧诗" },
+      "endgame": { "label": "满星深渊 + 剧诗", "pullRule": "优先补强力泛用拐与新主 C" },
+      "story": { "label": "大世界剧情", "pullRule": "抽喜欢的，配 1 跑图 + 1 盾奶" }
+    },
+    "budgetStrategies": {
+      "f2p": { "label": "零氪", "pullTip": "攒够 160 抽再下角色池" },
+      "monthly": { "label": "月卡党", "pullTip": "优先人权辅助，武器池少碰" },
+      "dolphin": { "label": "中氪", "pullTip": "优先新辅助关键命座" }
+    },
+    "archetypeTransitions": [],
+    "thirtyDayPlan": [
+      { "phase": "每日必做", "subtitle": "树脂 & 委托", "tasks": ["清 4 个每日委托 / 历练点", "浓缩树脂优先刷主力天赋与武器突破", "活动快过期原石先领完"] },
+      { "phase": "每周待办", "subtitle": "周本 & 周期本", "tasks": ["打 3 次减半周本拿天赋材料", "清幻想真境剧诗拿原石", "尘歌壶换脆弱树脂与经验书"] },
+      { "phase": "版本规划", "subtitle": "7.3 卡池", "tasks": ["1/5 前定夺上半安娜丝塔夏 / 达妮卡", "下半备战法尔伽 / 尼可复刻", "展柜挂主力随时刷新看面板短板"] }
+    ]
+  },
+  "demoProfile": {
+    "label": "原神示例号（芙宁娜 + 那维莱特 + 阿蕾奇诺 + 希诺宁）",
+    "game": "genshin",
+    "player": { "uid": "100089001", "nickname": "提瓦特旅行者", "level": 60, "world_level": 8, "space_info": { "avatar_count": 48 } },
+    "characters": [
+      {
+        "id": "10000089", "name": "芙宁娜", "rarity": 5, "level": 90, "rank": 2,
+        "icon": "https://enka.network/ui/UI_AvatarIcon_Furina.png",
+        "light_cone": { "name": "静水流涌之辉", "level": 90, "rank": 1 },
+        "skills": [{ "level": 6 }, { "level": 10 }, { "level": 10 }],
+        "relics": [{ "level": 20 }, { "level": 20 }, { "level": 20 }, { "level": 20 }, { "level": 20 }],
+        "attributes": [{ "field": "hp", "value": 39200 }, { "field": "crit_rate", "value": 0.72 }, { "field": "crit_dmg", "value": 1.98 }, { "field": "er", "value": 1.66 }],
+        "additions": []
+      },
+      {
+        "id": "10000087", "name": "那维莱特", "rarity": 5, "level": 90, "rank": 1,
+        "icon": "https://enka.network/ui/UI_AvatarIcon_Neuvillette.png",
+        "light_cone": { "name": "万世流涌大典", "level": 90, "rank": 1 },
+        "skills": [{ "level": 10 }, { "level": 8 }, { "level": 8 }],
+        "relics": [{ "level": 20 }, { "level": 20 }, { "level": 20 }, { "level": 20 }, { "level": 16 }],
+        "attributes": [{ "field": "hp", "value": 37600 }, { "field": "crit_rate", "value": 0.61 }, { "field": "crit_dmg", "value": 2.42 }],
+        "additions": []
+      },
+      {
+        "id": "10000096", "name": "阿蕾奇诺", "rarity": 5, "level": 90, "rank": 0,
+        "icon": "https://enka.network/ui/UI_AvatarIcon_Arlecchino.png",
+        "light_cone": { "name": "赤月之形", "level": 90, "rank": 1 },
+        "skills": [{ "level": 10 }, { "level": 8 }, { "level": 7 }],
+        "relics": [{ "level": 20 }, { "level": 20 }, { "level": 20 }, { "level": 20 }, { "level": 20 }],
+        "attributes": [{ "field": "atk", "value": 2240 }, { "field": "crit_rate", "value": 0.78 }, { "field": "crit_dmg", "value": 1.92 }],
+        "additions": []
+      },
+      {
+        "id": "10000103", "name": "希诺宁", "rarity": 5, "level": 80, "rank": 0,
+        "icon": "https://enka.network/ui/UI_AvatarIcon_Xilonen.png",
+        "light_cone": { "name": "岩峰巡歌", "level": 80, "rank": 1 },
+        "skills": [{ "level": 2 }, { "level": 9 }, { "level": 7 }],
+        "relics": [{ "level": 20 }, { "level": 20 }, { "level": 20 }, { "level": 16 }, { "level": 20 }],
+        "attributes": [{ "field": "def", "value": 3180 }, { "field": "er", "value": 1.72 }],
+        "additions": []
+      }
+    ]
+  }
+}
