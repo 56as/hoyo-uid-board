@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchNormalizedUid } from './lib/upstream.mjs';
+import { fetchProxiedImage } from './lib/imgProxy.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -89,6 +90,16 @@ const server = http.createServer(async (req, res) => {
       urlObj.searchParams.get('uid'),
       urlObj.searchParams.get('lang') || 'cn'
     );
+  }
+
+  if (pathname === '/api/img') {
+    const result = await fetchProxiedImage(urlObj.searchParams.get('u') || '');
+    res.writeHead(result.status, {
+      'Content-Type': result.contentType,
+      'Cache-Control': result.status === 200 ? 'public, max-age=86400' : 'no-store'
+    });
+    res.end(result.body);
+    return;
   }
 
   if (pathname.startsWith('/data/')) {

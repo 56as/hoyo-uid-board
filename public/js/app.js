@@ -3,7 +3,8 @@ import {
   applyTheme,
   initThemeForGame,
   getCurrentThemeState,
-  buildShareUrl
+  buildShareUrl,
+  proxyImg
 } from './themes.js';
 import { analyzeAccount, buildPlainTextSummary } from './analyzer.js';
 import { renderReport, renderExtraBoxGrid } from './render.js';
@@ -228,7 +229,7 @@ function renderOshiSwitcher() {
     btn.type = 'button';
     btn.className = 'oshi-pill';
     btn.dataset.oshi = theme.id;
-    btn.innerHTML = `<img src="${theme.avatar}" alt="${theme.name}" loading="lazy" /><span>${theme.name}厨</span>`;
+    btn.innerHTML = `<img src="${proxyImg(theme.avatar)}" alt="${theme.name}" loading="lazy" /><span>${theme.name}厨</span>`;
     btn.addEventListener('click', () => {
       applyTheme({ game: state.game, oshiId: theme.id, customBg: '', vars: theme.vars });
       syncOshiUI();

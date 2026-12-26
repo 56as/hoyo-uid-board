@@ -3,6 +3,15 @@ const STORAGE_PREFIX = 'hoyo_uid_board_oshi_v4_';
 const HSR_CDN = 'https://cdn.jsdelivr.net/gh/Mar-7th/StarRailRes@master';
 const ENKA_UI = 'https://enka.network/ui';
 
+export function proxyImg(url) {
+  if (!url) return '';
+  if (url.startsWith('/api/img')) return url;
+  if (url.startsWith('https://cdn.jsdelivr.net/') || url.startsWith('https://enka.network/') || url.startsWith('https://raw.githubusercontent.com/')) {
+    return `/api/img?u=${encodeURIComponent(url)}`;
+  }
+  return url;
+}
+
 export const GAME_OSHI_THEMES = {
   hsr: {
     acheron: {
@@ -139,7 +148,7 @@ export function applyTheme(state) {
   const tagEl = document.getElementById('stageOshiTag');
   const wmEl = document.getElementById('stageWatermark');
   if (bgImg) {
-    bgImg.src = currentState.customBg || base.portrait;
+    bgImg.src = currentState.customBg || proxyImg(base.portrait);
     bgImg.alt = `${base.name} 立绘`;
   }
   if (quoteEl) quoteEl.textContent = base.quote;

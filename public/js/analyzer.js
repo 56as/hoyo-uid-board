@@ -4,8 +4,11 @@ const HSR_ASSET_BASE = 'https://cdn.jsdelivr.net/gh/Mar-7th/StarRailRes@master/'
 
 function normalizeIcon(iconPath) {
   if (!iconPath) return '';
-  if (iconPath.startsWith('http')) return iconPath;
-  return `${HSR_ASSET_BASE}${iconPath.replace(/^\/+/, '')}`;
+  const full = iconPath.startsWith('http') ? iconPath : `${HSR_ASSET_BASE}${iconPath.replace(/^\/+/, '')}`;
+  if (full.startsWith('https://cdn.jsdelivr.net/') || full.startsWith('https://enka.network/') || full.startsWith('https://raw.githubusercontent.com/')) {
+    return `/api/img?u=${encodeURIComponent(full)}`;
+  }
+  return full;
 }
 
 function sumStats(char) {
