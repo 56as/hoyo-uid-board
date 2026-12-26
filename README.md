@@ -59,8 +59,13 @@ node server.mjs
 
 ---
 
-## 免费部署到 Vercel（分享给朋友）
+## 免费部署给朋友用
 
-1. 将本项目推送到你的 GitHub 仓库；
-2. 在 [Vercel](https://vercel.com) 导入该仓库，Framework Preset 选 `Other`，直接 Deploy；
-3. 打开页面选好角色主题，点「分享给朋友」即可生成带 `?game=...&oshi=...&uid=...` 参数的专属链接。
+### 方式一：腾讯云 EdgeOne Pages（推荐，国内直连快）
+1. 打开 [EdgeOne Pages](https://pages.edgeone.ai/) 登录并关联 GitHub；
+2. 导入 `hoyo-uid-board` 仓库，**输出目录（Output Directory）** 填 `public`，构建命令留空，直接部署；
+3. 项目已内置 `edge-functions/api/uid.js`，会自动挂载 `/api/uid` 边缘函数。
+
+### 方式二：Vercel
+1. 在 [Vercel](https://vercel.com) 导入本仓库，Framework Preset 选 `Other`，直接 Deploy；
+2. 如需国内不开代理访问，在 Vercel 项目里绑定一个自定义域名即可。
