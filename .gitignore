@@ -5,4 +5,4 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
-data/local_override.json
+public/data/local_override.json

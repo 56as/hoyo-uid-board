@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3847);
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = path.join(PUBLIC_DIR, 'data');
 
 const uidCache = new Map();
 const CACHE_TTL_MS = 5 * 60 * 1000;
