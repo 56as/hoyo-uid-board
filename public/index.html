@@ -107,9 +107,10 @@
       <div class="report-toolbar">
         <div class="report-source" id="reportSourceText"></div>
         <div class="toolbar-btns">
-          <button id="toggleBoxBtn" class="btn btn-secondary btn-sm" type="button">＋ 补勾角色</button>
-          <button id="copySummaryBtn" class="btn btn-ghost btn-sm" type="button">复制待办</button>
-          <button id="shareLinkBtn" class="btn btn-ghost btn-sm" type="button">分享给朋友</button>
+          <button id="genInfographicBtn" class="btn btn-primary btn-sm" type="button">🖼️ 生成一图流（发微信/QQ）</button>
+          <button id="copyInfographicBtn" class="btn btn-secondary btn-sm" type="button">📋 一键复制长图</button>
+          <button id="toggleBoxBtn" class="btn btn-ghost btn-sm" type="button">＋ 补勾角色</button>
+          <button id="copySummaryBtn" class="btn btn-ghost btn-sm" type="button">复制文字</button>
         </div>
       </div>
 
@@ -177,6 +178,23 @@
       <div class="modal-foot">
         <button id="resetThemeBtn" class="btn btn-ghost" type="button">恢复默认</button>
         <button id="copyThemeUrlBtn" class="btn btn-primary" type="button">复制分享链接</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 一图流预览与一键复制弹窗 -->
+  <div id="posterModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card poster-modal-card" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+      <div class="modal-head">
+        <h3 id="posterModalTitle">UID 专属高清一图流</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="modalCopyImgBtn" class="btn btn-primary btn-sm" type="button">📋 复制图片发微信/QQ</button>
+          <button id="modalDownloadImgBtn" class="btn btn-secondary btn-sm" type="button">⬇ 保存 PNG</button>
+          <button id="closePosterBtn" class="btn btn-ghost btn-sm" type="button">关闭</button>
+        </div>
+      </div>
+      <div class="poster-preview-wrap">
+        <img id="posterPreviewImg" src="" alt="一图流预览" />
       </div>
     </div>
   </div>

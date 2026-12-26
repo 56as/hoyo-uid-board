@@ -9,6 +9,7 @@ import {
 import { analyzeAccount, buildPlainTextSummary } from './analyzer.js';
 import { renderReport, renderExtraBoxGrid } from './render.js';
 import { renderUidArtwork, exportPosterPng } from './artgen.js';
+import { generateInfographicBlob } from './infographic.js';
 
 const GAME_META = {
   hsr: { badge: 'HSR', name: '崩坏：星穹铁道', placeholder: '星铁 9 位 UID（官服 1 / B 服 5 开头）', demoLabel: '星铁示例' },
@@ -39,6 +40,13 @@ const els = {
   reportSection: document.getElementById('reportSection'),
   reportSourceText: document.getElementById('reportSourceText'),
   toggleBoxBtn: document.getElementById('toggleBoxBtn'),
+  genInfographicBtn: document.getElementById('genInfographicBtn'),
+  copyInfographicBtn: document.getElementById('copyInfographicBtn'),
+  posterModal: document.getElementById('posterModal'),
+  posterPreviewImg: document.getElementById('posterPreviewImg'),
+  modalCopyImgBtn: document.getElementById('modalCopyImgBtn'),
+  modalDownloadImgBtn: document.getElementById('modalDownloadImgBtn'),
+  closePosterBtn: document.getElementById('closePosterBtn'),
   boxDrawer: document.getElementById('boxDrawer'),
   extraCharsGrid: document.getElementById('extraCharsGrid'),
   clearExtraBtn: document.getElementById('clearExtraBtn'),
@@ -348,15 +356,93 @@ function initModalAndEvents() {
     if (!state.currentReport) return;
     await navigator.clipboard.writeText(buildPlainTextSummary(state.currentReport, getCurrentKb().versionMeta));
     els.copySummaryBtn.textContent = '已复制 ✓';
-    setTimeout(() => (els.copySummaryBtn.textContent = '复制待办'), 2000);
+    setTimeout(() => (els.copySummaryBtn.textContent = '复制文字'), 2000);
   });
 
-  els.shareLinkBtn.addEventListener('click', async () => {
-    const uid = state.currentProfile?.player?.uid || els.uidInput.value.trim();
-    await navigator.clipboard.writeText(buildShareUrl(uid));
-    els.shareLinkBtn.textContent = '已复制 ✓';
-    setTimeout(() => (els.shareLinkBtn.textContent = '分享给朋友'), 2000);
+  let lastInfographic = null;
+
+  async function buildCurrentInfographic() {
+    if (!state.currentReport) return null;
+    const current = getCurrentThemeState();
+    const map = getThemesForGame(state.game);
+    const base = map[current.oshiId] || Object.values(map)[0];
+    lastInfographic = await generateInfographicBlob({
+      game: state.game,
+      report: state.currentReport,
+      oshiTheme: { ...base, vars: current.vars, customBg: current.customBg },
+      versionMeta: getCurrentKb().versionMeta,
+      uid: state.currentProfile?.player?.uid || els.uidInput.value.trim(),
+      variant: state.artVariant
+    });
+    return lastInfographic;
+  }
+
+  async function copyBlobToClipboard(blob, btnEl, defaultText) {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      btnEl.textContent = '已复制图片，去微信/QQ粘贴 ✓';
+    } catch {
+      btnEl.textContent = '浏览器限制剪贴板，请点保存 PNG';
+    }
+    setTimeout(() => (btnEl.textContent = defaultText), 2600);
+  }
+
+  els.genInfographicBtn.addEventListener('click', async () => {
+    els.genInfographicBtn.disabled = true;
+    els.genInfographicBtn.textContent = '生成中…';
+    try {
+      const res = await buildCurrentInfographic();
+      if (res) {
+        els.posterPreviewImg.src = res.dataUrl;
+        els.posterModal.classList.remove('hidden');
+      }
+    } finally {
+      els.genInfographicBtn.disabled = false;
+      els.genInfographicBtn.textContent = '🖼️ 生成一图流（发微信/QQ）';
+    }
   });
+
+  els.copyInfographicBtn.addEventListener('click', async () => {
+    els.copyInfographicBtn.disabled = true;
+    els.copyInfographicBtn.textContent = '生成中…';
+    try {
+      const res = await buildCurrentInfographic();
+      if (res?.blob) {
+        await copyBlobToClipboard(res.blob, els.copyInfographicBtn, '📋 一键复制长图');
+      }
+    } finally {
+      els.copyInfographicBtn.disabled = false;
+    }
+  });
+
+  els.modalCopyImgBtn.addEventListener('click', async () => {
+    if (lastInfographic?.blob) {
+      await copyBlobToClipboard(lastInfographic.blob, els.modalCopyImgBtn, '📋 复制图片发微信/QQ');
+    }
+  });
+
+  els.modalDownloadImgBtn.addEventListener('click', () => {
+    if (!lastInfographic?.dataUrl) return;
+    const uid = state.currentProfile?.player?.uid || 'demo';
+    const link = document.createElement('a');
+    link.download = `hoyo-${state.game}-${uid}-infographic.png`;
+    link.href = lastInfographic.dataUrl;
+    link.click();
+  });
+
+  els.closePosterBtn.addEventListener('click', () => els.posterModal.classList.add('hidden'));
+  els.posterModal.addEventListener('click', (e) => {
+    if (e.target === els.posterModal) els.posterModal.classList.add('hidden');
+  });
+
+  if (els.shareLinkBtn) {
+    els.shareLinkBtn.addEventListener('click', async () => {
+      const uid = state.currentProfile?.player?.uid || els.uidInput.value.trim();
+      await navigator.clipboard.writeText(buildShareUrl(uid));
+      els.shareLinkBtn.textContent = '已复制 ✓';
+      setTimeout(() => (els.shareLinkBtn.textContent = '分享给朋友'), 2000);
+    });
+  }
 
   window.addEventListener('resize', () => refreshUidArt());
   els.uidInput.addEventListener('input', () => refreshUidArt());
